@@ -42,9 +42,9 @@ const EVENTS=[
     {t:'Defenderte',fx:{felicidad:3,salud:-2},msg:'Te defendiste y te dejó en paz.'},
     {t:'Avisar a la maestra',fx:{felicidad:1},msg:'La maestra habló con él.'},
     {t:'Ignorarlo',fx:{felicidad:-4},msg:'Te sentiste mal durante todo el año.'}]},
-  {min:2,max:6,text:'Tienes fiebre y te sientes muy débil.',ch:[
+  {min:2,max:6,rep:true,text:'Tienes fiebre y te sientes muy débil.',ch:[
     {t:'Dejar que tus padres decidan',p:0.8,ok:{fx:{salud:3},msg:'Tus padres te llevaron al médico y mejoraste.'},ko:{fx:{salud:-4},msg:'Tus padres esperaron a que pasara y tardaste semanas en recuperarte.'}}]},
-  {min:7,max:8,text:'Tienes fiebre y te sientes muy débil.',ch:[
+  {min:7,max:8,rep:true,text:'Tienes fiebre y te sientes muy débil.',ch:[
     {t:'Ir al médico',fx:{salud:3,dinero:-60},msg:'El médico te recetó medicina y mejoraste.'},
     {t:'Esperar a que pase',fx:{salud:-4},msg:'Tardaste semanas en recuperarte.'}]},
   {min:4,max:12,text:'Tus padres te regalan un cachorro.',ch:[
@@ -70,47 +70,48 @@ const EVENTS=[
   {min:14,max:17,text:'Te ofrecen un trabajo de verano.',ch:[
     {t:'Aceptar',fx:{dinero:1500,felicidad:-1},msg:'Ganaste tu primer dinero.'},
     {t:'Rechazar',fx:{felicidad:3},msg:'Disfrutaste tus vacaciones.'}]},
-  {min:16,max:70,text:'Encuentras una billetera con $300 dentro.',ch:[
+  {min:16,max:70,rep:true,text:'Encuentras una billetera con $300 dentro.',ch:[
     {t:'Quedártela',fx:{dinero:300,felicidad:-2},msg:'Te quedaste con el dinero.'},
     {t:'Devolverla',fx:{felicidad:6},msg:'El dueño te lo agradeció mucho.'}]},
   {min:18,max:60,text:'Alguien te propone invertir $2,000 en su negocio.',ch:[
     {t:'Invertir',p:0.4,ok:{fx:{dinero:6000,felicidad:6},msg:'El negocio prosperó y triplicaste tu dinero.'},ko:{fx:{dinero:-2000,felicidad:-6},msg:'Era una estafa y perdiste todo.'}},
     {t:'Rechazar',fx:{},msg:'Preferiste no arriesgar.'}]},
-  {min:18,max:80,text:'Te sientes cansado y sin energía últimamente.',ch:[
+  {min:18,max:80,rep:true,text:'Te sientes cansado y sin energía últimamente.',ch:[
     {t:'Ir al médico',fx:{salud:8,dinero:-100},msg:'Te dieron tratamiento y mejoraste.'},
     {t:'Ignorarlo',fx:{salud:-5},msg:'Tu salud empeoró.'}]},
   {min:18,max:70,text:'Te roban el teléfono en el metro.',ch:[
     {t:'Comprar uno nuevo',fx:{dinero:-400},msg:'Compraste otro teléfono.'},
     {t:'Vivir sin él',fx:{felicidad:-4},msg:'Te sentiste desconectado.'}]},
-  {min:18,max:65,cond:()=>S.job,text:'Tu jefe te pide hacer horas extra.',ch:[
+  {min:18,max:65,cond:()=>S.job,rep:true,text:'Tu jefe te pide hacer horas extra.',ch:[
     {t:'Aceptar',fx:{dinero:1200,felicidad:-4},msg:'Ganaste dinero extra, pero acabaste agotado.',run:()=>{S.perf=clamp(S.perf+8)}},
     {t:'Rechazar',fx:{felicidad:2},msg:'Tu jefe no quedó contento.',run:()=>{S.perf=clamp(S.perf-6)}}]},
   {min:20,max:60,text:'Un viejo amigo te invita a un viaje.',ch:[
     {t:'Ir al viaje',fx:{dinero:-1500,felicidad:12},msg:'Fue un viaje maravilloso.'},
     {t:'Quedarte en casa',fx:{felicidad:-2},msg:'Te quedaste con las ganas.'}]},
-  {min:18,max:90,text:'Un conductor imprudente casi te atropella al cruzar.',ch:[
+  {min:18,max:90,rep:true,text:'Un conductor imprudente casi te atropella al cruzar.',ch:[
     {t:'Esquivarlo',p:0.85,ok:{fx:{felicidad:-1},msg:'Lo esquivaste por poco.'},ko:{fx:{salud:-30,felicidad:-8},msg:'Te golpeó y terminaste en el hospital.'}}]},
   {min:22,max:60,cond:()=>S.job,text:'Tu empresa te ofrece un puesto con más responsabilidad.',ch:[
     {t:'Aceptar el reto',p:0.6,ok:{fx:{felicidad:6},msg:'Te ascendieron y tu sueldo subió un 15%.',run:()=>{S.job.s=Math.round(S.job.s*1.15)}},ko:{fx:{felicidad:-6},msg:'No diste la talla y te devolvieron a tu puesto.'}},
     {t:'Mantenerte como estás',fx:{},msg:'Prefieres la tranquilidad.'}]},
-  {min:25,max:65,cond:()=>S.job,text:'El estrés del trabajo te está superando.',ch:[
+  {min:25,max:65,cond:()=>S.job,rep:true,text:'El estrés del trabajo te está superando.',ch:[
     {t:'Tomar vacaciones',fx:{dinero:-1000,felicidad:10,salud:3},msg:'Volviste renovado.'},
     {t:'Seguir adelante',fx:{salud:-4,felicidad:-6},msg:'El cansancio se acumuló.'}]},
   {min:16,max:65,text:'Un desconocido te propone un negocio ilegal.',ch:[
     {t:'Aceptar',p:0.5,ok:{fx:{dinero:3000,felicidad:3},msg:'Todo salió bien y ganaste dinero rápido.'},ko:{fx:{dinero:-1500,felicidad:-15},msg:'Te descubrieron. Quedó en tu historial.',run:()=>{S.criminal=true}}},
     {t:'Rechazar',fx:{felicidad:1},msg:'Te alejaste de problemas.'}]},
-  {min:18,max:65,text:'Ganas un pequeño premio en un sorteo.',ch:[
+  {min:18,max:65,rep:true,text:'Ganas un pequeño premio en un sorteo.',ch:[
     {t:'¡Genial!',fx:{dinero:500,felicidad:5},msg:'Recibiste $500.'}]},
-  {min:24,max:70,cond:()=>partner(),text:'Se acerca vuestro aniversario.',ch:[
+  {min:24,max:70,cond:()=>partner(),rep:true,text:'Se acerca vuestro aniversario.',ch:[
     {t:'Regalo especial',fx:{dinero:-300,felicidad:4},msg:'Tu pareja quedó encantada.',run:()=>{const p=partner();if(p)p.rel=clamp(p.rel+15)}},
     {t:'Cena sencilla',fx:{felicidad:2},msg:'Pasaron una noche tranquila.',run:()=>{const p=partner();if(p)p.rel=clamp(p.rel+6)}}]},
   {min:40,max:85,text:'Te ofrecen un chequeo médico gratuito.',ch:[
     {t:'Hacerte el chequeo',fx:{salud:6},msg:'Detectaron un par de problemas a tiempo.'},
     {t:'No ir',fx:{},msg:'Dejaste pasar la oportunidad.'}]},
-  {min:55,max:95,cond:()=>!partner(),text:'Te sientes un poco solo últimamente.',ch:[
+  {min:55,max:95,cond:()=>!partner(),rep:true,text:'Te sientes un poco solo últimamente.',ch:[
     {t:'Llamar a tu familia',fx:{felicidad:6},msg:'Pasaste una tarde agradable hablando con ellos.'},
     {t:'Pasar el día solo',fx:{felicidad:-5},msg:'El día se hizo muy largo.'}]},
   {min:60,max:95,text:'Te invitan a un club de jubilados.',ch:[
     {t:'Unirte',fx:{felicidad:8,salud:2},msg:'Hiciste nuevos amigos y actividades.'},
     {t:'Declinar',fx:{},msg:'Prefieres tu rutina.'}]}
 ];
+      

@@ -2,7 +2,7 @@ const SKINS=['#fde0c8','#f3c9a0','#d9a272','#b57a50','#8a5636','#5e3a24'];
 const HAIRS=['#1c1410','#3b2416','#6b4423','#b5651d','#d9b44a','#c0392b','#2b2b6b','#7a3fb0'];
 const EYES=['#3b2a1a','#2d6a4f','#2e5f9e','#6b6b6b'];
 const CLOTHES=['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#1f2937','#e5e7eb'];
-const STYLES=['Corto','Largo','Rizado','Moño','Rapado'];
+const STYLES=['Corto','Largo','Rizado','Moño','Rapado','Flequillo','Bob','Coletas','Mohicano','Pinchos','Afro','Tupé','Calvo'];
 
 function shade(h,f){
   const n=parseInt(h.slice(1),16);
@@ -41,19 +41,43 @@ function avatarSVG(c,age,mood,size){
   }else{
     const cap='M23 48 Q20 12 50 12 Q80 12 77 48 Q72 32 64 28 Q50 34 36 28 Q28 32 23 48Z';
     let front='',strands='';
-    if(c.style===1){
-      back='<path d="M21 50 Q18 12 50 11 Q82 12 79 50 L82 98 Q50 106 18 98Z" fill="'+hair+'"/>';
-      strands='<path d="M22 56 Q18 84 26 100 Q32 88 30 66Z M78 56 Q82 84 74 100 Q68 88 70 66Z" fill="'+hair+'"/>';
-      front='<path d="M23 48 Q20 12 50 12 Q80 12 77 48 Q70 30 50 24 Q30 30 23 48Z" fill="'+hair+'"/>';
-    }else if(c.style===2){
-      front=[[28,22],[39,15],[50,12],[61,15],[72,22],[24,33],[76,33]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="'+hair+'"/>').join('')
-        +'<path d="M23 48 Q20 18 50 18 Q80 18 77 48 Q72 32 64 28 Q50 34 36 28 Q28 32 23 48Z" fill="'+hair+'"/>';
-    }else if(c.style===3){
-      front='<circle cx="50" cy="10" r="10" fill="'+hair+'"/><path d="'+cap+'" fill="'+hair+'"/>';
-    }else if(c.style===4){
-      front='<path d="M25 42 Q24 17 50 17 Q76 17 75 42 Q70 30 50 29 Q30 30 25 42Z" fill="'+hair+'" opacity=".7"/>';
+    const hp=(d,o)=>'<path d="'+d+'" fill="'+hair+'"'+(o?' opacity="'+o+'"':'')+'/>';
+    const part='M23 48 Q20 12 50 12 Q80 12 77 48 Q70 30 50 24 Q30 30 23 48Z';
+    const bangs='M23 48 Q20 12 50 12 Q80 12 77 48 Q76 38 73 34 Q50 42 27 34 Q24 38 23 48Z';
+    const st=c.style;
+    if(st===1){
+      back=hp('M21 50 Q18 12 50 11 Q82 12 79 50 L82 98 Q50 106 18 98Z');
+      strands=hp('M22 56 Q18 84 26 100 Q32 88 30 66Z M78 56 Q82 84 74 100 Q68 88 70 66Z');
+      front=hp(part);
+    }else if(st===2){
+      front=[[28,22],[39,15],[50,12],[61,15],[72,22],[24,33],[76,33]].map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="'+hair+'"/>').join('')
+        +hp('M23 48 Q20 18 50 18 Q80 18 77 48 Q72 32 64 28 Q50 34 36 28 Q28 32 23 48Z');
+    }else if(st===3){
+      front='<circle cx="50" cy="10" r="10" fill="'+hair+'"/>'+hp(cap);
+    }else if(st===4){
+      front=hp('M25 42 Q24 17 50 17 Q76 17 75 42 Q70 30 50 29 Q30 30 25 42Z',.7);
+    }else if(st===5){
+      front=hp(bangs);
+    }else if(st===6){
+      back=hp('M21 50 Q18 12 50 11 Q82 12 79 50 L80 76 Q50 82 20 76Z');
+      strands=hp('M22 52 Q19 66 24 77 Q31 71 30 56Z M78 52 Q81 66 76 77 Q69 71 70 56Z');
+      front=hp(bangs);
+    }else if(st===7){
+      back=hp('M24 40 Q8 44 10 70 Q12 82 20 74 Q22 58 28 52Z M76 40 Q92 44 90 70 Q88 82 80 74 Q78 58 72 52Z');
+      front=hp(part)+'<circle cx="23" cy="43" r="3.4" fill="#f472b6"/><circle cx="77" cy="43" r="3.4" fill="#f472b6"/>';
+    }else if(st===8){
+      front=hp('M25 42 Q24 17 50 17 Q76 17 75 42 Q70 30 50 29 Q30 30 25 42Z',.3)+hp('M41 24 Q40 8 50 3 Q60 8 59 24 Q55 29 50 28 Q45 29 41 24Z');
+    }else if(st===9){
+      front=hp('M23 48 L21 28 L30 32 L32 14 L41 24 L50 8 L59 24 L68 14 L70 32 L79 28 L77 48 Q72 32 64 28 Q50 34 36 28 Q28 32 23 48Z');
+    }else if(st===10){
+      back='<circle cx="50" cy="36" r="34" fill="'+hair+'"/>';
+      front=hp('M25 44 Q23 20 50 19 Q77 20 75 44 Q70 31 50 29 Q30 31 25 44Z');
+    }else if(st===11){
+      front=hp(cap)+hp('M34 26 Q34 6 50 6 Q66 6 66 26 Q50 18 34 26Z');
+    }else if(st===12){
+      front=hp('M24 52 Q21 36 29 28 Q27 40 31 54Z M76 52 Q79 36 71 28 Q73 40 69 54Z');
     }else{
-      front='<path d="'+cap+'" fill="'+hair+'"/>';
+      front=hp(cap);
     }
     const mouth=happy?'M43 64.5 Q50 70 57 64.5':sad?'M43 68 Q50 62.5 57 68':'M44 65.5 Q50 67 56 65.5';
     body='<path d="M12 112 Q12 82 38 77 L62 77 Q88 82 88 112Z" fill="'+cl+'"/>'
@@ -85,7 +109,7 @@ function randomAv(g,age){
   return {
     skin:rnd(0,SKINS.length-1),
     hair:rnd(0,HAIRS.length-1),
-    style:g==='f'?pick([1,1,2,3]):pick([0,0,2,4]),
+    style:g==='f'?pick([1,1,2,3,5,6,7,10]):pick([0,0,2,4,5,8,9,10,11,12]),
     eyes:rnd(0,EYES.length-1),
     clothes:rnd(0,CLOTHES.length-1),
     glasses:Math.random()<0.2,

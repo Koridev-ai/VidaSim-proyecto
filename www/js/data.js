@@ -91,7 +91,7 @@ const EVENTS=[
   {min:22,max:60,cond:()=>S.job,text:'Tu empresa te ofrece un puesto con más responsabilidad.',ch:[
     {t:'Aceptar el reto',p:0.6,ok:{fx:{felicidad:6},msg:'Te ascendieron y tu sueldo subió un 15%.',run:()=>{S.job.s=Math.round(S.job.s*1.15)}},ko:{fx:{felicidad:-6},msg:'No diste la talla y te devolvieron a tu puesto.'}},
     {t:'Mantenerte como estás',fx:{},msg:'Prefieres la tranquilidad.'}]},
-  {min:25,max:65,text:'El estrés del trabajo te está superando.',ch:[
+  {min:25,max:65,cond:()=>S.job,text:'El estrés del trabajo te está superando.',ch:[
     {t:'Tomar vacaciones',fx:{dinero:-1000,felicidad:10,salud:3},msg:'Volviste renovado.'},
     {t:'Seguir adelante',fx:{salud:-4,felicidad:-6},msg:'El cansancio se acumuló.'}]},
   {min:16,max:65,text:'Un desconocido te propone un negocio ilegal.',ch:[
@@ -112,3 +112,4 @@ const EVENTS=[
     {t:'Unirte',fx:{felicidad:8,salud:2},msg:'Hiciste nuevos amigos y actividades.'},
     {t:'Declinar',fx:{},msg:'Prefieres tu rutina.'}]}
 ];
+   

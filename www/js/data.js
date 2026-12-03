@@ -38,11 +38,13 @@ const ACTS=[
 ];
 
 const EVENTS=[
-  {min:3,max:12,text:'Un compañero de clase te molesta en el recreo.',ch:[
+  {min:5,max:12,text:'Un compañero de clase te molesta en el recreo.',ch:[
     {t:'Defenderte',fx:{felicidad:3,salud:-2},msg:'Te defendiste y te dejó en paz.'},
     {t:'Avisar a la maestra',fx:{felicidad:1},msg:'La maestra habló con él.'},
     {t:'Ignorarlo',fx:{felicidad:-4},msg:'Te sentiste mal durante todo el año.'}]},
-  {min:2,max:8,text:'Tienes fiebre y te sientes muy débil.',ch:[
+  {min:2,max:6,text:'Tienes fiebre y te sientes muy débil.',ch:[
+    {t:'Dejar que tus padres decidan',p:0.8,ok:{fx:{salud:3},msg:'Tus padres te llevaron al médico y mejoraste.'},ko:{fx:{salud:-4},msg:'Tus padres esperaron a que pasara y tardaste semanas en recuperarte.'}}]},
+  {min:7,max:8,text:'Tienes fiebre y te sientes muy débil.',ch:[
     {t:'Ir al médico',fx:{salud:3,dinero:-60},msg:'El médico te recetó medicina y mejoraste.'},
     {t:'Esperar a que pase',fx:{salud:-4},msg:'Tardaste semanas en recuperarte.'}]},
   {min:4,max:12,text:'Tus padres te regalan un cachorro.',ch:[
@@ -112,4 +114,3 @@ const EVENTS=[
     {t:'Unirte',fx:{felicidad:8,salud:2},msg:'Hiciste nuevos amigos y actividades.'},
     {t:'Declinar',fx:{},msg:'Prefieres tu rutina.'}]}
 ];
-   

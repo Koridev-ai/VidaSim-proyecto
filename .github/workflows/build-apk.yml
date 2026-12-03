@@ -1,8 +1,6 @@
 name: Build APK
 
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -67,4 +65,5 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: VidaSim v${{ github.run_number }}
           files: VidaSim.apk
+
           

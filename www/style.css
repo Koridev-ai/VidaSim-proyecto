@@ -140,3 +140,6 @@ label{font-size:13px;color:var(--mu);margin-top:4px}
 .creator-actions .btn.ghost{background:#fff}
 .creator-actions .btn span{font-size:18px;margin-left:5px}
 @media(max-width:360px){.create{padding-left:14px;padding-right:14px}.creator-head h1{font-size:27px}.creator-section{padding:14px}.sw{width:35px;height:35px}.avatar-large svg{width:200px;height:200px}.character-stage{min-height:280px}}
+
+.seg.country button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;padding:10px 6px}
+.seg.country span{font-size:16px;line-height:1}

@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p ~/.android
           cp keystore/debug.keystore ~/.android/debug.keystore
+          sed -i '/^android {/a\    signingConfigs {\n        debug {\n            storeFile file("'"$GITHUB_WORKSPACE"'/keystore/debug.keystore")\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }' android/app/build.gradle
 
       - name: Version de la app
         run: |
@@ -49,7 +50,8 @@ jobs:
       - name: Verificar firma
         run: |
           APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          $APKSIGNER verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | head -3
+          $APKSIGNER verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | tee firma.txt | head -3
+          grep -q "39ec6a616dc7c44eca833dca0eaa1fb649d96153d35dafde78f9018541a25e71" firma.txt
 
       - name: Renombrar APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk VidaSim.apk
@@ -65,5 +67,6 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: VidaSim v${{ github.run_number }}
           files: VidaSim.apk
+
 
           

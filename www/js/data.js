@@ -40,7 +40,7 @@ const JOBS=[
 
 const ACTS=[
   {id:'gym',n:'Ir al gimnasio',c:20,min:10,run:()=>({fx:{salud:rnd(4,9),belleza:rnd(1,4),felicidad:2},msg:'Entrenaste en el gimnasio y te sientes con más energía.'})},
-  {id:'study',n:'Estudiar por tu cuenta',c:0,min:6,run:()=>{S.studyYr=true;return {fx:{inteligencia:rnd(3,7),felicidad:-1},msg:'Pasaste horas estudiando y aprendiste mucho.'}}},
+  {id:'study',n:'Estudiar por tu cuenta',c:0,min:6,show:()=>S.age<=18||S.repeat||S.uni||(S.edu===2&&S.age<=40),run:()=>{S.studyYr=true;return {fx:{inteligencia:rnd(3,7),felicidad:-1},msg:'Pasaste horas estudiando y aprendiste mucho.'}}},
   {id:'doctor',n:'Visitar al médico',c:100,min:0,run:()=>({fx:{salud:rnd(8,18)},msg:'El médico te hizo un chequeo completo.'})},
   {id:'meditate',n:'Meditar',c:0,min:8,run:()=>({fx:{felicidad:rnd(3,7),salud:rnd(1,3)},msg:'Meditaste y te sientes en calma.'})},
   {id:'party',n:'Salir de fiesta',c:30,min:14,run:()=>({fx:{felicidad:rnd(6,12),salud:-rnd(1,4)},msg:'Te lo pasaste genial con tus amigos.'})},
@@ -49,7 +49,7 @@ const ACTS=[
   {id:'lottery',n:'Comprar lotería',c:10,min:18,run:()=>Math.random()<0.01?{fx:{dinero:20000,felicidad:15},msg:'¡Ganaste la lotería! Recibes $20,000.'}:{fx:{},msg:'No ganaste nada esta vez.'}},
   {id:'casino',n:'Ir al casino',c:100,min:18,run:()=>Math.random()<0.42?{fx:{dinero:250,felicidad:6},msg:'¡Ganaste $250 en el casino!'}:{fx:{felicidad:-4},msg:'Perdiste tu apuesta en el casino.'}},
   {id:'surgery',n:'Cirugía estética',c:2500,min:18,run:()=>Math.random()<0.88?{fx:{belleza:rnd(8,18),felicidad:4},msg:'La cirugía salió bien y te ves mejor.'}:{fx:{belleza:-rnd(8,15),salud:-5,felicidad:-8},msg:'La cirugía salió mal.'}},
-  {id:'steal',n:'Robar en una tienda',c:0,min:14,run:()=>{
+  {id:'steal',n:'Robar en una tienda',c:0,min:14,show:()=>S.age<18||S.money<1000,run:()=>{
     if(Math.random()<0.5){const m=rnd(50,400);return {fx:{dinero:m,felicidad:3},msg:'Robaste '+fmt(m)+' sin que te vieran.'}}
     S.criminal=true;
     return {fx:{dinero:-300,felicidad:-12},msg:'Te atraparon robando. Pagaste una multa y quedó en tu historial.'};
@@ -133,4 +133,5 @@ const EVENTS=[
     {t:'Unirte',fx:{felicidad:8,salud:2},msg:'Hiciste nuevos amigos y actividades.'},
     {t:'Declinar',fx:{},msg:'Prefieres tu rutina.'}]}
 ];
-                               
+
+  

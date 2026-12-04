@@ -2,7 +2,9 @@ const SKINS=['#fde0c8','#f3c9a0','#d9a272','#b57a50','#8a5636','#5e3a24'];
 const HAIRS=['#1c1410','#3b2416','#6b4423','#b5651d','#d9b44a','#c0392b','#2b2b6b','#7a3fb0'];
 const EYES=['#3b2a1a','#2d6a4f','#2e5f9e','#6b6b6b'];
 const CLOTHES=['#ef4444','#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#1f2937','#e5e7eb'];
-const STYLES=['Corto','Largo','Rizado','Moño','Rapado','Flequillo','Bob','Coletas','Mohicano','Pinchos','Afro','Tupé','Calvo'];
+const STYLES=['Corto','Largo','Rizado','Moño','Rapado','Flequillo','Bob','Coletas','Mohicano','Pinchos','Afro','Tupé','Calvo','Odango','Hime','Chonmage','Ahoge','Shimada'];
+const OUTFITS=['Casual','Uniforme escolar','Kimono','Yukata','Happi'];
+const ACCS=['Ninguno','Hachimaki','Mascarilla','Kanzashi'];
 
 function shade(h,f){
   const n=parseInt(h.slice(1),16);
@@ -76,25 +78,77 @@ function avatarSVG(c,age,mood,size){
       front=hp(cap)+hp('M34 26 Q34 6 50 6 Q66 6 66 26 Q50 18 34 26Z');
     }else if(st===12){
       front=hp('M24 52 Q21 36 29 28 Q27 40 31 54Z M76 52 Q79 36 71 28 Q73 40 69 54Z');
+    }else if(st===13){
+      front='<circle cx="27" cy="13" r="9" fill="'+hair+'"/><circle cx="73" cy="13" r="9" fill="'+hair+'"/>'+hp(cap);
+    }else if(st===14){
+      back=hp('M21 50 Q18 12 50 11 Q82 12 79 50 L80 100 L20 100Z');
+      strands=hp('M21 48 Q19 70 20 92 L30 92 Q30 70 30 54Z M79 48 Q81 70 80 92 L70 92 Q70 70 70 54Z');
+      front=hp(bangs);
+    }else if(st===15){
+      front=hp('M25 42 Q24 17 50 17 Q76 17 75 42 Q70 30 50 29 Q30 30 25 42Z',.45)
+        +hp('M24 52 Q21 36 29 28 Q27 40 31 54Z M76 52 Q79 36 71 28 Q73 40 69 54Z')
+        +'<ellipse cx="50" cy="9" rx="5" ry="8" fill="'+hair+'"/><rect x="46.5" y="14.5" width="7" height="3" rx="1.5" fill="#e5e7eb"/>';
+    }else if(st===16){
+      front=hp(cap)+'<path d="M50 15 Q46 6 41 4 M50 15 Q54 6 59 4" stroke="'+hair+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    }else if(st===17){
+      front='<ellipse cx="50" cy="9" rx="19" ry="8" fill="'+hair+'"/>'+hp(part)
+        +hp('M23 48 Q14 40 18 28 Q22 36 27 36Z M77 48 Q86 40 82 28 Q78 36 73 36Z')
+        +'<path d="M36 9 L27 3 M64 9 L73 3" stroke="#f5c542" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="3" r="1.8" fill="#f5c542"/><circle cx="73" cy="3" r="1.8" fill="#f5c542"/>';
     }else{
       front=hp(cap);
     }
     const mouth=happy?'M43 64.5 Q50 70 57 64.5':sad?'M43 68 Q50 62.5 57 68':'M44 65.5 Q50 67 56 65.5';
-    body='<path d="M12 112 Q12 82 38 77 L62 77 Q88 82 88 112Z" fill="'+cl+'"/>'
-      +'<rect x="42" y="66" width="16" height="14" fill="'+dark+'"/>'
-      +'<path d="M42 77 L50 89 L58 77Z" fill="'+dark+'"/>'
-      +'<path d="M40 77 Q50 91 60 77" stroke="'+collar+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    const o=c.outfit||0;
+    const shoulders=f=>'<path d="M12 112 Q12 82 38 77 L62 77 Q88 82 88 112Z" fill="'+f+'"/>';
+    const neckR='<rect x="42" y="66" width="16" height="14" fill="'+dark+'"/>';
+    if(o===1&&!female){
+      body=shoulders('#1f2a44')+neckR+'<path d="M45 77 L50 85 L55 77Z" fill="'+dark+'"/>'
+        +'<path d="M40 77 Q40 70 45 67 L47 81 Q42 80 40 77Z M60 77 Q60 70 55 67 L53 81 Q58 80 60 77Z" fill="#14203a"/>'
+        +'<path d="M50 83 L50 112" stroke="#14203a" stroke-width="1"/>'
+        +'<g fill="#f5c542"><circle cx="50" cy="92" r="1.7"/><circle cx="50" cy="100" r="1.7"/><circle cx="50" cy="108" r="1.7"/></g>';
+    }else if(o===1){
+      body=shoulders('#27335a')+neckR+'<path d="M42 77 L50 90 L58 77Z" fill="'+dark+'"/>'
+        +'<path d="M30 80 L50 99 L70 80 L64 76 L50 88 L36 76Z" fill="#f8fafc"/>'
+        +'<path d="M33 79 L50 96 L67 79" stroke="#27335a" stroke-width="1.2" fill="none"/>'
+        +'<path d="M50 96 L41 92 L41 101Z M50 96 L59 92 L59 101Z" fill="'+cl+'"/><circle cx="50" cy="96" r="2.2" fill="'+shade(cl,.8)+'"/>';
+    }else if(o===2){
+      const obi=cl==='#f59e0b'?'#9a3412':'#fbbf24';
+      body=shoulders(cl)+neckR+'<path d="M41 77 L50 97 L59 77Z" fill="'+dark+'"/>'
+        +'<path d="M33 79 L50 106 M67 79 L50 106" stroke="'+collar+'" stroke-width="2" fill="none" stroke-linecap="round"/>'
+        +'<path d="M38 77 L50 100 M62 77 L50 100" stroke="#f8fafc" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+        +'<path d="M13 98 Q50 104 87 98 L88 112 L12 112Z" fill="'+obi+'"/>'
+        +'<path d="M13 104 Q50 110 87 104" stroke="'+shade(obi,.75)+'" stroke-width="1.4" fill="none"/>';
+    }else if(o===3){
+      const dots=[[20,95],[80,95],[31,89],[69,89],[26,84],[74,84]].map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.6" fill="#fff" opacity=".75"/>').join('');
+      body=shoulders(cl)+dots+neckR+'<path d="M42 77 L50 92 L58 77Z" fill="'+dark+'"/>'
+        +'<path d="M39 77 L50 94 M61 77 L50 94" stroke="#f8fafc" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+        +'<path d="M13 100 Q50 105 87 100 L87.5 107 Q50 112 12.5 107Z" fill="#334155"/>';
+    }else if(o===4){
+      body=shoulders(cl)+'<path d="M46 80 L54 80 L56 112 L44 112Z" fill="#1f2937"/>'+neckR
+        +'<path d="M42 77 L50 90 L58 77Z" fill="'+dark+'"/>'
+        +'<path d="M40 78 L46 78 L44 112 L38 112Z M60 78 L54 78 L56 112 L62 112Z" fill="#f8fafc"/>'
+        +'<path d="M36 78 Q50 92 64 78" stroke="#f8fafc" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }else{
+      body=shoulders(cl)+neckR
+        +'<path d="M42 77 L50 89 L58 77Z" fill="'+dark+'"/>'
+        +'<path d="M40 77 Q50 91 60 77" stroke="'+collar+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    }
+    const acc=c.acc||0;
+    const flower=(x,y)=>[0,72,144,216,288].map(a=>'<circle cx="'+(x+3*Math.cos(a*Math.PI/180)).toFixed(1)+'" cy="'+(y+3*Math.sin(a*Math.PI/180)).toFixed(1)+'" r="2.3" fill="#f9a8d4"/>').join('')+'<circle cx="'+x+'" cy="'+y+'" r="1.6" fill="#fde047"/>';
+    const accBand=acc===1?'<path d="M24 30 Q50 25 76 30 L76 37 Q50 32 24 37Z" fill="#f8fafc"/><circle cx="50" cy="31" r="3" fill="#dc2626"/>':acc===3?flower(28,25)+flower(72,25):'';
+    const accMask=acc===2?'<path d="M32 55 Q50 52 68 55 Q68 74 50 78 Q32 74 32 55Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><path d="M36 62 Q50 65 64 62 M37 68 Q50 71 63 68" stroke="#cbd5e1" stroke-width=".9" fill="none"/><path d="M32 57 L27 54 M68 57 L73 54" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>':'';
     head=strands
       +'<circle cx="24" cy="52" r="6" fill="'+skin+'"/><circle cx="76" cy="52" r="6" fill="'+skin+'"/>'
       +'<ellipse cx="50" cy="46" rx="26" ry="28" fill="'+skin+'"/>'
       +'<circle cx="33" cy="59" r="4" fill="#f4978e" opacity=".4"/><circle cx="67" cy="59" r="4" fill="#f4978e" opacity=".4"/>'
       +(beard?'<path d="M25 56 Q28 82 50 82 Q72 82 75 56 Q66 68 50 68 Q34 68 25 56Z" fill="'+hair+'"/>':'')
-      +front
+      +front+accBand
       +'<path d="M34 43 Q39.5 40 45 42 M66 43 Q60.5 40 55 42" stroke="'+brow+'" stroke-width="'+(female?2:2.6)+'" fill="none" stroke-linecap="round"/>'
       +eyeAt(40,51,3.4,4.2,41,49.6,1.1)+eyeAt(60,51,3.4,4.2,59,49.6,1.1)
       +(female?'<path d="M36 47 l-3 -2 M64 47 l3 -2" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>':'')
       +'<path d="M48.5 58 Q50 60 51.5 58" stroke="'+dark+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
       +'<path d="'+mouth+'" stroke="'+(beard?'#e8a9a0':ink)+'" stroke-width="'+(female?2.6:2.2)+'" fill="none" stroke-linecap="round"/>'
+      +accMask
       +(age>=55?'<path d="M33 62 q-2 3 0 6 M67 62 q2 3 0 6 M29 50 q-1 3 0 5 M71 50 q1 3 0 5" stroke="'+wrinkle+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>':'')
       +(c.glasses&&age>=3?'<g fill="none" stroke="#2b2b3a" stroke-width="2"><circle cx="40" cy="51" r="8.5"/><circle cx="60" cy="51" r="8.5"/><path d="M48.5 51h3M31.5 50 L25 48 M68.5 50 L75 48"/></g>':'');
   }
@@ -109,11 +163,13 @@ function randomAv(g,age){
   return {
     skin:rnd(0,SKINS.length-1),
     hair:rnd(0,HAIRS.length-1),
-    style:g==='f'?pick([1,1,2,3,5,6,7,10]):pick([0,0,2,4,5,8,9,10,11,12]),
+    style:g==='f'?pick([1,1,2,3,5,6,7,10,13,14]):pick([0,0,2,4,5,8,9,10,11,12,16]),
+    outfit:Math.random()<0.08?rnd(1,4):0,
+    acc:Math.random()<0.1?rnd(1,3):0,
     eyes:rnd(0,EYES.length-1),
     clothes:rnd(0,CLOTHES.length-1),
     glasses:Math.random()<0.2,
     beard:g==='m'&&Math.random()<0.3,
     g:g
   };
-}
+        }

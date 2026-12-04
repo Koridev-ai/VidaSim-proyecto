@@ -2,6 +2,23 @@ const NM=['Santiago','Mateo','Diego','Lucas','Daniel','Andrés','Javier','Sebast
 const NF=['Sofía','Valentina','Camila','Lucía','Isabella','Mariana','Paula','Daniela','Andrea','Carolina','Elena','Martina','Julia','Natalia','Ximena','Renata','Alba','Laura','Gabriela','Fernanda'];
 const SURN=['García','Rodríguez','Martínez','López','Hernández','González','Pérez','Sánchez','Ramírez','Torres','Flores','Rivera','Gómez','Díaz','Cruz','Morales','Reyes','Ortiz','Vargas','Castillo'];
 
+const COUNTRIES=[
+  {id:'mx',n:'México',f:'🇲🇽',nm:NM,nf:NF,sn:SURN},
+  {id:'es',n:'España',f:'🇪🇸',nm:['Pablo','Álvaro','Hugo','Adrián','Javier','Sergio','Marcos','Iker','Jorge','Alejandro','Raúl','Óscar'],nf:['Lucía','Paula','Carmen','Marta','Irene','Noelia','Alba','Claudia','Sara','Elena','Nerea','Laura'],sn:['García','Fernández','González','Rodríguez','López','Martínez','Sánchez','Pérez','Gómez','Ruiz','Navarro','Molina']},
+  {id:'ar',n:'Argentina',f:'🇦🇷',nm:['Matías','Facundo','Santiago','Lautaro','Franco','Joaquín','Nicolás','Agustín','Bautista','Tomás','Lisandro','Ezequiel'],nf:['Camila','Valentina','Agustina','Julieta','Milagros','Florencia','Candela','Martina','Micaela','Rocío','Lourdes','Abril'],sn:['Fernández','González','Rodríguez','López','Gómez','Díaz','Romero','Acosta','Benítez','Medina','Suárez','Ledesma']},
+  {id:'co',n:'Colombia',f:'🇨🇴',nm:['Juan','Santiago','Sebastián','Camilo','Andrés','Felipe','Esteban','Mateo','Julián','Alejandro','Johan','Cristian'],nf:['Valentina','Mariana','Daniela','Juliana','Laura','Sofía','Manuela','Isabella','Catalina','Natalia','Karen','Paola'],sn:['Rodríguez','Gómez','Martínez','López','Hernández','Ramírez','Castro','Vargas','Moreno','Ospina','Restrepo','Cardona']},
+  {id:'cl',n:'Chile',f:'🇨🇱',nm:['Benjamín','Vicente','Matías','Cristóbal','Diego','Felipe','Gonzalo','Ignacio','Maximiliano','Joaquín','Sebastián','Rodrigo'],nf:['Antonia','Fernanda','Constanza','Catalina','Javiera','Francisca','Camila','Isidora','Valentina','Florencia','Macarena','Josefa'],sn:['González','Muñoz','Rojas','Díaz','Pérez','Soto','Contreras','Silva','Martínez','Sepúlveda','Morales','Fuentes']},
+  {id:'pe',n:'Perú',f:'🇵🇪',nm:['Luis','Jesús','Diego','Piero','Renzo','Fabrizio','Alonso','Gustavo','Miguel','César','Mauricio','Jhon'],nf:['Camila','Fabiola','Rosa','Milagros','Valeria','Lucero','Mayra','Gabriela','Brenda','Karla','Alejandra','Pamela'],sn:['Quispe','Flores','Rojas','Huamán','Chávez','Mamani','Vásquez','Torres','Rodríguez','Ramos','Díaz','Mendoza']},
+  {id:'ve',n:'Venezuela',f:'🇻🇪',nm:['Luis','José','Carlos','Wilmer','Gabriel','Ángel','Jesús','Yohan','Eduardo','Rafael','Daniel','Ender'],nf:['María','Yuleisy','Andreína','Daniela','Génesis','Valentina','Karla','Carolina','Mariángel','Oriana','Yasmín','Gabriela'],sn:['Rodríguez','González','Pérez','Hernández','Díaz','Ramírez','Marcano','Rivas','Sifontes','Colmenares','Bolívar','Zambrano']},
+  {id:'us',n:'Estados Unidos',f:'🇺🇸',nm:['Liam','Noah','Ethan','Mason','Logan','Jacob','Aiden','Caleb','Tyler','Ryan','Jackson','Dylan'],nf:['Emma','Olivia','Ava','Emily','Madison','Hannah','Abigail','Chloe','Ella','Grace','Lily','Brooklyn'],sn:['Smith','Johnson','Williams','Brown','Miller','Davis','Wilson','Anderson','Taylor','Moore','Clark','Walker']},
+  {id:'br',n:'Brasil',f:'🇧🇷',nm:['Gabriel','Lucas','Pedro','Rafael','Mateus','Guilherme','Thiago','Bruno','Felipe','Enzo','Henrique','Caio'],nf:['Ana','Beatriz','Larissa','Juliana','Mariana','Camila','Luana','Fernanda','Isabela','Letícia','Bianca','Amanda'],sn:['Silva','Santos','Oliveira','Souza','Lima','Pereira','Costa','Ferreira','Rodrigues','Almeida','Carvalho','Ribeiro']},
+  {id:'fr',n:'Francia',f:'🇫🇷',nm:['Lucas','Louis','Hugo','Jules','Nathan','Théo','Maxime','Antoine','Gabriel','Mathis','Clément','Romain'],nf:['Léa','Manon','Chloé','Camille','Emma','Inès','Jade','Louise','Sarah','Juliette','Océane','Margaux'],sn:['Martin','Bernard','Dubois','Thomas','Robert','Richard','Petit','Durand','Leroy','Moreau','Simon','Laurent']},
+  {id:'it',n:'Italia',f:'🇮🇹',nm:['Leonardo','Francesco','Alessandro','Lorenzo','Matteo','Andrea','Gabriele','Riccardo','Tommaso','Edoardo','Davide','Marco'],nf:['Sofia','Giulia','Aurora','Alice','Martina','Chiara','Giorgia','Beatrice','Francesca','Elisa','Greta','Sara'],sn:['Rossi','Russo','Ferrari','Esposito','Bianchi','Romano','Colombo','Ricci','Marino','Greco','Bruno','Gallo']},
+  {id:'de',n:'Alemania',f:'🇩🇪',nm:['Lukas','Leon','Finn','Jonas','Felix','Maximilian','Paul','Elias','Noah','Tim','Jan','Moritz'],nf:['Emma','Mia','Hannah','Lena','Lea','Anna','Marie','Sophie','Laura','Lina','Clara','Johanna'],sn:['Müller','Schmidt','Schneider','Fischer','Weber','Meyer','Wagner','Becker','Schulz','Hoffmann','Koch','Richter']},
+  {id:'gb',n:'Reino Unido',f:'🇬🇧',nm:['Oliver','George','Harry','Jack','Charlie','Oscar','Alfie','Thomas','Henry','Archie','Freddie','Callum'],nf:['Olivia','Amelia','Isla','Ava','Poppy','Florence','Ivy','Freya','Lily','Evie','Daisy','Grace'],sn:['Smith','Jones','Taylor','Brown','Williams','Wilson','Evans','Thomas','Roberts','Walker','Wright','Hughes']},
+  {id:'jp',n:'Japón',f:'🇯🇵',nm:['Haruto','Yuto','Sota','Riku','Hiroshi','Kenji','Takumi','Ren','Daiki','Shota','Kaito','Yuki'],nf:['Yui','Hina','Sakura','Aoi','Mio','Rin','Haruka','Emi','Yuna','Akari','Misaki','Nanami'],sn:['Sato','Suzuki','Takahashi','Tanaka','Watanabe','Ito','Yamamoto','Nakamura','Kobayashi','Kato','Yoshida','Matsumoto']}
+];
+
 const PROMO_YEARS=[2,3,4];
 
 const JOBS=[
@@ -116,3 +133,4 @@ const EVENTS=[
     {t:'Unirte',fx:{felicidad:8,salud:2},msg:'Hiciste nuevos amigos y actividades.'},
     {t:'Declinar',fx:{},msg:'Prefieres tu rutina.'}]}
 ];
+                               

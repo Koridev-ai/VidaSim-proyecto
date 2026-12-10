@@ -1,0 +1,27 @@
+function baseYear(){
+  S.age++;
+  S.maxMoney=Math.max(S.maxMoney||0,S.money);
+  S.burn=S.done.hard?(S.burn||0):Math.max(0,(S.burn||0)-1);
+  careYear();
+  S.done={};
+  S.people.forEach(p=>{if(p.alive)p.age++});
+}
+system({id:'base',order:0,year:baseYear});
+system({id:'parentsAging',order:10,year:()=>{parentsAging()}});
+system({id:'partnerYear',order:20,year:()=>{partnerYear()}});
+system({id:'drift',order:30,year:()=>{drift()}});
+system({id:'moodYear',order:40,year:()=>{moodYear()}});
+system({id:'school',order:50,year:()=>{school()}});
+system({id:'work',order:60,year:()=>{work()}});
+system({id:'finances',order:70,year:()=>{finances()}});
+system({id:'friendsDecay',order:80,year:()=>{friendsDecay()}});
+system({id:'deathCheck',order:90,year:()=>deathCheck()});
+system({id:'paroleYear',order:100,year:()=>{paroleYear()}});
+system({id:'jailYear',order:110,year:()=>{jailYear()}});
+system({id:'recordYear',order:120,year:()=>{recordYear()}});
+system({id:'milestones',order:130,year:()=>{milestones()}});
+system({id:'stiYear',order:140,year:()=>{stiYear()}});
+system({id:'kidsYear',order:150,year:()=>{kidsYear()}});
+system({id:'grownYear',order:160,year:()=>{grownYear()}});
+system({id:'chainYear',order:170,year:()=>{chainYear()}});
+system({id:'randomEvent',order:180,year:()=>{randomEvent()}});
